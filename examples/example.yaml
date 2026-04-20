@@ -1,0 +1,44 @@
+# dataplot config – save this file and replay with:
+#   dataplot data.csv --config example.yaml
+
+x_column: time_s
+x_label: Time (s)
+y_label: Speed (m/s)
+y2_label: null
+title: Velocity analysis
+figure_size: [12, 5]
+dpi: 150
+plot_type: line
+style: clean
+grid: true
+legend: true
+legend_position: best
+backend: matplotlib
+
+series:
+  - column: speed_raw
+    label: Raw signal
+    axis: y
+    transform: moving_average
+    transform_params:
+      window: 7
+    linewidth: 1.2
+    alpha: 0.6
+
+  - column: speed_filt
+    label: Filtered
+    axis: y
+    transform: normalize
+    transform_params: {}
+    linewidth: 2.0
+    alpha: 1.0
+    color: "#2563EB"
+
+  - column: temperature
+    label: Temperature (°C)
+    axis: y2
+    transform: null
+    transform_params: {}
+    linewidth: 1.5
+    alpha: 0.9
+    color: "#DC2626"

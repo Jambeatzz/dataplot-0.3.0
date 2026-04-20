@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# outputs
+*.png
+*.pdf
+*.html
+!examples/*.html
+
+# configs generated during dev
+plot_config.yaml
+plot_config.json
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# coverage
+.coverage
+htmlcov/
